@@ -848,7 +848,7 @@
     "mail_status": true,
     "mail_sent_at": "2026-04-07T13:54:00",
     "reply_status": true,
-    "replied_at": "2026-04-07T13:55:20",
+    "replied_at": "2026-04-07T13:55:31+05:30",
     "reply_content": "I will pay in 10 days"
   },
   "17137": {
@@ -19647,9 +19647,10 @@
     "sku_name": "MALKIST SUGAR CRACKERS",
     "transaction_date": "2026-03-31",
     "net_value": 340975.8975,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:05:32+00:00"
   },
   "19141": {
     "distributor_id": "D04",
@@ -19687,9 +19688,10 @@
     "sku_name": "MALKIST SUGAR CRACKERS",
     "transaction_date": "2026-03-31",
     "net_value": 340975.8975,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T07:57:31+00:00"
   },
   "5341": {
     "distributor_id": "D04",
@@ -25147,9 +25149,10 @@
     "sku_name": "MALKIST SUGAR CRACKERS",
     "transaction_date": "2026-03-31",
     "net_value": 340975.8975,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:07:28+00:00"
   },
   "19146": {
     "distributor_id": "D04",
@@ -25187,9 +25190,10 @@
     "sku_name": "MALKIST SUGAR CRACKERS",
     "transaction_date": "2026-03-31",
     "net_value": 340975.8975,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:07:28+00:00"
   },
   "5346": {
     "distributor_id": "D04",
@@ -41677,9 +41681,10 @@
     "sku_name": "MALKIST CHEESE  FAMILY 10",
     "transaction_date": "2026-03-31",
     "net_value": 381689.4375,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T07:24:17"
   },
   "5845": {
     "distributor_id": "D05",
@@ -42677,9 +42682,10 @@
     "sku_name": "MALKIST CHEESE  FAMILY 10",
     "transaction_date": "2026-03-31",
     "net_value": 381689.4375,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:52:53+00:00"
   },
   "5846": {
     "distributor_id": "D05",
@@ -53807,9 +53813,10 @@
     "sku_name": "KOPIKO CAPPUCCINO",
     "transaction_date": "2026-03-30",
     "net_value": 25445.9625,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:54:17+00:00"
   },
   "7301": {
     "distributor_id": "D01",
@@ -54027,9 +54034,10 @@
     "sku_name": "KOPIKO CAPPU + MALKIST",
     "transaction_date": "2026-03-29",
     "net_value": 76337.8875,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:48:56+00:00"
   },
   "9301": {
     "distributor_id": "D01",
@@ -58967,9 +58975,11 @@
     "sku_name": "MALKIST SUGAR GB",
     "transaction_date": "2026-03-31",
     "net_value": 193389.315,
-    "mail_status": false,
-    "reply_status": false,
-    "reply_content": null
+    "mail_status": true,
+    "reply_status": true,
+    "reply_content": "Paid.",
+    "mail_sent_at": "2026-04-08T06:55:30.797726",
+    "replied_at": "2026-04-08T12:26:16+05:30"
   },
   "16785": {
     "distributor_id": "D01",
@@ -61167,9 +61177,10 @@
     "sku_name": "MALKIST SUGAR GB",
     "transaction_date": "2026-03-31",
     "net_value": 193389.315,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:14:22+00:00"
   },
   "16787": {
     "distributor_id": "D01",
@@ -63367,9 +63378,10 @@
     "sku_name": "MALKIST SUGAR GB",
     "transaction_date": "2026-03-31",
     "net_value": 193389.315,
-    "mail_status": false,
+    "mail_status": true,
     "reply_status": false,
-    "reply_content": null
+    "reply_content": null,
+    "mail_sent_at": "2026-04-08T08:15:29+00:00"
   },
   "16789": {
     "distributor_id": "D01",
@@ -78869,7 +78881,8 @@
     "net_value": 340975.8975,
     "mail_status": true,
     "reply_status": true,
-    "reply_content": "I will pay in 19 days\r\n\r\nOn Tue, 7 Apr 2026 at 15:07, satya sai <thedivinesatya@gmail.com> wrote:\r\n\r\n> I will pay in 10 days\r\n>\r\n> On Tue, 7 Apr 2026 at 15:06, <routhsatyasai2004@gmail.com> wrote:\r\n>\r\n>> Dear *R002*,\r\n>>\r\n>> This is a payment reminder from distributor *D03* for purchases made on\r\n>> *2026-03-31*.\r\n>>\r\n>> The following products were purchased:\r\n>> SKU Name Category Gross Value (\u20b9) Tax (\u20b9) Net Payable (\u20b9)\r\n>> MALKIST SUGAR CRACKERS N/A 340975.90 0.00 340975.90\r\n>> Total \u20b90.00 \u20b9340"
+    "reply_content": "I will pay in 10 days",
+    "replied_at": "2026-04-07T15:07:02+05:30"
   },
   "18253": {
     "distributor_id": "D03",

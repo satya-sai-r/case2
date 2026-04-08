@@ -6,7 +6,7 @@ import re
 import nats
 import requests
 import dateparser
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, UTC
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -66,7 +66,7 @@ async def main():
     log.info("Reply Parser Agent running...")
 
     async for msg in sub.messages:
-                try:
+        try:
             payload = json.loads(msg.data)
             txn_id = payload['transaction_id']
             state = load_state()
@@ -78,26 +78,41 @@ async def main():
                 
                 parsed = parse_reply(body)
                 
-                # If we have days but no date, calculate it from received_at
-                if 'days' in parsed and 'date' not in parsed:
-                    try:
-                        # received_at is ISO format from reply_monitor
-                        received_dt = datetime.fromisoformat(received_at_str)
+                # Bi-directional calculation for date/days
+                try:
+                    received_dt = datetime.fromisoformat(received_at_str)
+                    
+                    # 1. If we have days but no date, calculate it from received_at
+                    if 'days' in parsed and 'date' not in parsed:
                         promised_dt = received_dt + timedelta(days=int(parsed['days']))
                         parsed['date'] = promised_dt.strftime("%Y-%m-%d")
-                    except Exception as e:
-                        log.error(f"Date calculation error: {e}")
+                    
+                    # 2. If we have date but no days, calculate it relative to received_at
+                    elif 'date' in parsed and 'days' not in parsed:
+                        promised_dt = datetime.strptime(parsed['date'], "%Y-%m-%d")
+                        # Match timezone-awareness of received_dt
+                        if received_dt.tzinfo:
+                            promised_dt = promised_dt.replace(tzinfo=received_dt.tzinfo)
+                        delta = promised_dt - received_dt
+                        parsed['days'] = delta.days
+                except Exception as e:
+                    log.error(f"Date/Days calculation error: {e}")
 
                 result = {
                     "transaction_id": txn_id,
-                    "retailer_id": meta['retailer_id'],
-                    "distributor_id": meta['distributor_id'],
+                    "retailer_id": meta.get('retailer_id'),
+                    "distributor_id": meta.get('distributor_id'),
+                    "sku_name": meta.get('sku_name'),
+                    "transaction_date": meta.get('transaction_date'),
+                    "net_value": meta.get('net_value'),
                     "raw_reply": body,
                     "received_at": received_at_str,
-                    **parsed
+                    "date": parsed.get('date'),
+                    "days": parsed.get('days'),
+                    "amount": parsed.get('amount')
                 }
                 await nc.publish("reply.parsed", json.dumps(result).encode())
-                log.info(f"PARSED: {txn_id} -> {parsed.get('date', 'no date')}")
+                log.info(f"PARSED: {txn_id} -> Date: {parsed.get('date')}, Days: {parsed.get('days')}")
         except Exception as e:
             log.error(f"Parser error: {e}")
 

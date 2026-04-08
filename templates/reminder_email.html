@@ -26,7 +26,6 @@
   <thead>
     <tr>
       <th>SKU Name</th>
-      <th>Category</th>
       <th>Gross Value (₹)</th>
       <th>Net Payable (₹)</th>
     </tr>
@@ -35,7 +34,6 @@
     {% for item in items %}
     <tr>
       <td>{{ item.sku_name }}</td>
-      <td>{{ item.product_category_snapshot }}</td>
       <td>{{ "%.2f"|format(item.secondary_gross_value or 0) }}</td>
       <td>{{ "%.2f"|format(item.secondary_net_value or 0) }}</td>
     </tr>

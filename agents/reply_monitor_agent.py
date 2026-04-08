@@ -8,7 +8,7 @@ import logging
 import os
 import re
 import nats
-from datetime import datetime
+from datetime import datetime, UTC
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -69,7 +69,7 @@ def poll_imap(queue: list):
                 # Convert to ISO format for JSON
                 received_at = parsed_date.isoformat()
             else:
-                received_at = datetime.utcnow().isoformat()
+                received_at = datetime.now(UTC).isoformat()
             
             # 3. Extract and Clean Body (Reply Content)
             body = ""
@@ -83,48 +83,36 @@ def poll_imap(queue: list):
                 payload = msg.get_payload(decode=True)
                 if payload: body = payload.decode(errors="replace")
             
-            # CLEANING: Keep only the new content, stop at "On ... wrote:" or other markers
-            lines = body.splitlines()
-            clean_lines = []
-            
-            # Common patterns for attribution headers
+            # CLEANING: Aggressively remove "On ... wrote:", "Original Message", and quoted text
+            # 1. Handle common attribution headers that might be mid-line or multi-line
+            # We split the entire body and take the first part
             attribution_patterns = [
-                r"^On\s+.*wrote:\s*$",
-                r"^-+Original Message-+$",
-                r"^From:\s+.*",
-                r"^Sent:\s+.*",
-                r"^To:\s+.*",
-                r"^Subject:\s+.*"
+                r"(?i)On\s+[\s\S]*?wrote:\s*",
+                r"(?i)-+Original Message-+",
+                r"(?i)From:\s+.*",
+                r"(?i)Sent:\s+.*",
+                r"(?i)To:\s+.*",
+                r"(?i)Subject:\s+.*"
             ]
             
-            for i, line in enumerate(lines):
+            clean_body = body
+            for pattern in attribution_patterns:
+                parts = re.split(pattern, clean_body)
+                if parts:
+                    clean_body = parts[0]
+            
+            # 2. Line-by-line cleaning to remove leading '>' and extra whitespace
+            lines = clean_body.splitlines()
+            final_lines = []
+            for line in lines:
                 stripped = line.strip()
                 if not stripped: continue
-                
-                # Check for start of attribution block
-                is_attribution = False
-                for pattern in attribution_patterns:
-                    if re.match(pattern, stripped, re.IGNORECASE):
-                        is_attribution = True
-                        break
-                
-                # Multi-line attribution check: line starts with "On " and some subsequent line has "wrote:"
-                if not is_attribution and stripped.startswith("On "):
-                    # Look ahead a few lines for "wrote:"
-                    for j in range(i, min(i + 5, len(lines))):
-                        if "wrote:" in lines[j].lower():
-                            is_attribution = True
-                            break
-                
-                if is_attribution:
-                    break
-                
-                # Extract content, stripping leading '>' but preserving the message
+                # Remove leading quote markers
                 content = stripped.lstrip(">").strip()
                 if content:
-                    clean_lines.append(content)
+                    final_lines.append(content)
             
-            clean_body = " ".join(clean_lines)[:500]
+            clean_body = " ".join(final_lines)[:500]
             
             queue.append({
                 "transaction_id": txn_id,
@@ -148,4 +136,6 @@ async def main():
         await asyncio.sleep(15)
 
 if __name__ == "__main__":
+    import selectors
+    loop_factory = lambda: asyncio.SelectorEventLoop(selectors.SelectSelector())
     asyncio.run(main())

@@ -1,4 +1,4 @@
-To run the system on your machine, follow these steps in order. Open a PowerShell window and navigate to C:\Users\HOSHITHA MOURIYA\Desktop\usecase2_geminiCLI-main.
+To run the system on your machine, follow these steps in order. Open a PowerShell window and navigate to C:\Users\DELL\projects\payment-agent.
 
   1. Start the Infrastructure (Docker)
   The system requires NATS (messaging) and Duckling (AI parsing) to be running in Docker.
